@@ -469,6 +469,8 @@ IoT = devices that **sense, send, analyze, and act**, which saves time and effor
 # OUTPUT FORMAT PROMPT:
 ## Prompt
 ```
+[Article]
+
 Summarize the provided Internet of Things (IoT) article using the exact format below:
 Definition: 1 sentence.
 How It Works: A 4-step numbered list.
