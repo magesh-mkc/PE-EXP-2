@@ -466,6 +466,32 @@ IoT will grow alongside **AI, 5G, cloud computing, and edge computing**, making 
 
 IoT = devices that **sense, send, analyze, and act**, which saves time and effort but needs strong security and reliable networks.
 
+# CONSTRAINT PROMPT:
+## Prompt
+```
+[Article]
+
+Summarize the provided Internet of Things (IoT) article in under 150 words. Use simple, non-technical language, avoid repeating examples, and ensure you mention at least two applications, two advantages, two challenges, and two future technologies from the text.
+```
+
+## Gemini Output
+The Internet of Things (IoT) is a network of everyday physical devices connected to the internet. Using built-in sensors and software, these objects collect, share, and process information to perform tasks automatically with little human help.
+
+IoT is widely used in areas like smart homes, healthcare, and agriculture. Its main benefits include automating daily tasks to save human effort, providing real-time updates, and lowering energy costs. However, the technology also faces hurdles, such as security risks from cyberattacks, privacy concerns over personal data, and high setup costs.
+
+Looking ahead, pairing IoT with future technologies like Artificial Intelligence (AI) and 5G will make these systems faster, smarter, and more reliable, paving the way for a more connected and efficient world.
+
+## Claude Output
+The Internet of Things (IoT) is a network of everyday objects connected to the internet. They use sensors to collect information, share it, and often act on it without people having to step in.
+
+Devices gather data, send it over networks like Wi-Fi, analyze it, and then take action or alert the user through an app.
+
+IoT is used in smart homes, healthcare, farming, factories, and transport. Its advantages include saving time and effort, giving real-time information, and cutting energy use and costs.
+
+However, there are challenges. Connected devices can be hacked, and personal data may be exposed. Devices from different brands may not work together, and large systems can be costly.
+
+In the future, IoT will work with AI and 5G, plus cloud and edge computing, making it faster, smarter, and more reliable.
+
 # OUTPUT FORMAT PROMPT:
 ## Prompt
 ```
