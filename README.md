@@ -412,7 +412,7 @@ The Internet of Things (IoT) is a network of physical devices connected to the i
 Pairing IoT with **Artificial Intelligence (AI), 5G, cloud computing, and edge computing** will make connected systems faster, smarter, and more reliable. This will pave the way for fully automated factories, intelligent transportation, smart cities, advanced healthcare monitoring, and energy-efficient buildings.
 
 ## Claude Output
-# Quick Study Guide: Internet of Things (IoT)
+**Quick Study Guide: Internet of Things (IoT)**
 
 **Concept**
 
