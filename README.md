@@ -466,3 +466,85 @@ IoT will grow alongside **AI, 5G, cloud computing, and edge computing**, making 
 
 IoT = devices that **sense, send, analyze, and act**, which saves time and effort but needs strong security and reliable networks.
 
+# OUTPUT FORMAT PROMPT:
+## Prompt
+```
+Summarize the provided Internet of Things (IoT) article using the exact format below:
+Definition: 1 sentence.
+How It Works: A 4-step numbered list.
+Components & Applications: 2 short bullet lists.
+Advantages vs. Challenges: A 2-column Markdown table.
+Future of IoT: 2 sentences.
+```
+
+## Gemini Output
+**Definition:** The Internet of Things (IoT) is a network of interconnected physical devices that use sensors, software, and communication technologies to collect, exchange, and act on data over the internet with minimal human involvement.
+
+**How It Works:**
+
+1. **Data Collection:** Sensors gather environmental data such as temperature, humidity, pressure, or movement.
+2. **Data Transmission:** The collected data is sent over networks like Wi-Fi, Bluetooth, Zigbee, or cellular connections.
+3. **Data Processing:** Cloud platforms, edge devices, or computers analyze the data to extract useful information.
+4. **Action and Monitoring:** The system automatically performs an action or notifies the user through a mobile app or computer.
+
+**Components & Applications:**
+
+*Components:*
+
+* Sensors and Devices
+* Connectivity
+* Data Processing
+* User Interface
+
+*Applications:*
+
+* Smart Homes
+* Healthcare
+* Agriculture
+* Industrial Automation
+* Transportation
+
+**Advantages vs. Challenges:**
+
+| Advantages | Challenges |
+| --- | --- |
+| Automates daily tasks and reduces human effort | **Security:** Vulnerability to cyberattacks |
+| Provides real-time monitoring and data | **Privacy:** Collection of sensitive personal information |
+| Improves efficiency and productivity | **Connectivity:** Dependence on reliable networks |
+| Reduces energy consumption and operating costs | **Compatibility:** Issues integrating devices from different brands |
+| Supports better data-driven decision-making | **Cost:** High installation and maintenance expenses for large systems |
+
+**Future of IoT:** The future of IoT will integrate closely with Artificial Intelligence (AI), 5G, cloud computing, and edge computing to create faster, smarter, and more reliable systems. These advancements will power fully automated factories, intelligent transportation, smart cities, advanced healthcare monitoring, and energy-efficient buildings.
+
+## Claude Output
+**Definition:** The Internet of Things (IoT) is a network of physical devices connected to the internet that use sensors, software, and communication technologies to collect, share, and act on data automatically.
+
+**How It Works:**
+1. **Data Collection:** Sensors gather information such as temperature, humidity, pressure, or movement.
+2. **Data Transmission:** The data is sent over Wi-Fi, Bluetooth, Zigbee, or cellular networks.
+3. **Data Processing:** Cloud platforms, edge devices, or computers analyze the data.
+4. **Action and Monitoring:** The system performs an action or notifies the user through an app or computer.
+
+**Components & Applications:**
+
+**Components**
+- Sensors and devices
+- Connectivity
+- Data processing
+- User interface
+
+**Applications**
+- Smart homes, healthcare, and agriculture
+- Industrial automation and transportation
+
+**Advantages vs. Challenges:**
+
+| Advantages | Challenges |
+|---|---|
+| Automates daily activities | Security risks from cyberattacks |
+| Real-time monitoring | Privacy of sensitive data |
+| Better efficiency and productivity | Need for reliable connectivity |
+| Lower energy use and costs | Compatibility between manufacturers |
+| Data-driven decisions | High installation and maintenance cost |
+
+**Future of IoT:** IoT will grow alongside AI, 5G, cloud computing, and edge computing, making systems faster, smarter, and more reliable. This could enable automated factories, intelligent transportation, smart cities, advanced healthcare monitoring, and energy-efficient buildings.
