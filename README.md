@@ -557,4 +557,462 @@ Because IoT devices have limited onboard memory, battery life, and processing po
   * *Predictive Maintenance:* Vibration, acoustic, and thermal sensors mounted on rotating machinery (motors, turbines) detect early bearing wear or misalignment, scheduling maintenance before unplanned downtime occurs.
   * *Asset Tracking & Supply Chain:* RFID and cellular IoT trackers monitor the real-time location and temperature of cold-chain shipments.
 
-# Claude
+# Claude OUTPUT
+# Internet of Things (IoT): Academic Study Notes
+
+## Table of Contents
+
+1. Introduction and Definition
+2. Basic Concepts and Characteristics
+3. IoT Architecture
+4. Sensors
+5. Actuators
+6. Communication Networks and Protocols
+7. Cloud Computing in IoT
+8. Applications
+9. Challenges and Open Issues
+10. Summary and Review Questions
+
+---
+
+## 1. Introduction and Definition
+
+The **Internet of Things (IoT)** is a paradigm in which physical objects ("things") are equipped with sensing, computing, and communication capabilities, allowing them to be uniquely identified, connected to a network, and able to exchange data with other devices, systems, and people.
+
+A widely cited formal definition comes from the ITU-T (Recommendation Y.2060): IoT is a *global infrastructure for the information society, enabling advanced services by interconnecting (physical and virtual) things based on existing and evolving interoperable information and communication technologies.*
+
+The term "Internet of Things" is generally credited to Kevin Ashton (1999), who used it in the context of RFID-based supply chain management.
+
+### Evolution
+
+| Stage | Description |
+|---|---|
+| Early networks | Computers connected through wired networks (ARPANET, early Internet) |
+| Mobile Internet | Smartphones and wireless access made people constantly connected |
+| Machine-to-Machine (M2M) | Devices communicated directly, mostly over proprietary links |
+| IoT | M2M extended with standard IP-based networking, cloud analytics, and large-scale integration |
+
+---
+
+## 2. Basic Concepts and Characteristics
+
+### Fundamental concepts
+
+- **Thing:** Any physical or virtual entity with an identity, such as a sensor node, appliance, vehicle, or machine.
+- **Identification:** Each thing needs a unique identifier (IPv6 address, RFID tag, MAC address).
+- **Sensing:** Measuring physical quantities from the environment.
+- **Actuation:** Acting on the environment based on decisions.
+- **Connectivity:** Transferring data over wired or wireless links.
+- **Data analytics:** Extracting useful information from raw data.
+- **Machine-to-Machine (M2M):** Direct device-to-device communication, a subset of IoT.
+
+### Key characteristics
+
+1. **Heterogeneity:** Devices differ widely in hardware, protocols, and capability.
+2. **Scalability:** Systems may involve millions of nodes.
+3. **Resource constraints:** Nodes often have limited energy, memory, and processing power.
+4. **Interconnectivity:** Anything can in principle be connected to the global information infrastructure.
+5. **Dynamic behaviour:** Devices join, leave, sleep, and move.
+6. **Context awareness:** Behaviour adapts to location, time, and conditions.
+7. **Autonomy:** Minimal human intervention in routine operation.
+
+### The IoT feedback loop
+
+```
+Sense  ->  Communicate  ->  Process / Analyse  ->  Decide  ->  Actuate
+  ^                                                              |
+  +------------------------ Environment <-----------------------+
+```
+
+---
+
+## 3. IoT Architecture
+
+### 3.1 Three-layer architecture (basic model)
+
+1. **Perception layer:** Sensors and actuators interact with the physical world.
+2. **Network layer:** Transmits and routes data to processing systems.
+3. **Application layer:** Delivers application-specific services (smart home, healthcare, etc.).
+
+### 3.2 Four-layer architecture (commonly used in courses)
+
+| Layer | Function | Examples |
+|---|---|---|
+| **Device / Perception** | Data acquisition and actuation | Sensors, actuators, microcontrollers |
+| **Network / Connectivity** | Data transport | Wi-Fi, BLE, Zigbee, LoRaWAN, 5G, gateways |
+| **Data processing / Middleware (Support)** | Storage, analytics, device management | Cloud platforms, databases, ML engines |
+| **Application** | User-facing services | Mobile apps, dashboards, control systems |
+
+### 3.3 Five-layer architecture
+
+Adds a **Business layer** above the Application layer, handling business models, privacy policies, and decision-making based on analytics, and splits the middle layer into **Transport** and **Processing** layers.
+
+### 3.4 Reference models
+
+- **ITU-T Y.2060 reference model:** Application, Service Support and Application Support, Network, and Device layers, with Management and Security capabilities spanning all layers.
+- **IoT World Forum reference model:** Seven levels, from physical devices (Level 1) through connectivity, edge computing, data accumulation, data abstraction, application, up to collaboration and processes (Level 7).
+
+### 3.5 Edge, fog, and cloud computing
+
+| Tier | Location | Role | Latency |
+|---|---|---|---|
+| **Edge** | On or beside the device | Filtering, local control, real-time decisions | Lowest |
+| **Fog** | Local gateways and servers | Aggregation, regional analytics | Low |
+| **Cloud** | Remote data centres | Large-scale storage, ML training, global services | Higher |
+
+### 3.6 Cross-cutting concerns
+
+- **Security:** Authentication, authorization, encryption, secure boot, and secure firmware updates.
+- **Device management:** Provisioning, monitoring, remote configuration, over-the-air (OTA) updates.
+- **Interoperability:** Common data models and standards.
+
+---
+
+## 4. Sensors
+
+A **sensor** is a device that detects a physical, chemical, or biological quantity (the *measurand*) and converts it into a measurable electrical signal.
+
+### 4.1 Sensor characteristics
+
+| Parameter | Meaning |
+|---|---|
+| **Range** | Minimum and maximum values that can be measured |
+| **Sensitivity** | Change in output per unit change in input |
+| **Accuracy** | Closeness of measurement to the true value |
+| **Precision / Repeatability** | Consistency across repeated measurements |
+| **Resolution** | Smallest detectable change |
+| **Response time** | Time taken to reach a stable output after an input change |
+| **Linearity** | How closely the output follows a straight line with input |
+| **Drift** | Slow change in output over time with constant input |
+| **Hysteresis** | Output difference depending on direction of input change |
+
+### 4.2 Types of sensors
+
+| Category | Sensor | Example part | Typical use |
+|---|---|---|---|
+| Temperature | Thermistor, thermocouple, digital IC | DS18B20, LM35 | HVAC, industrial processes |
+| Temp. and humidity | Capacitive humidity sensor | DHT22, SHT31 | Weather stations, greenhouses |
+| Motion / presence | Passive infrared (PIR) | HC-SR501 | Security, lighting control |
+| Inertial | Accelerometer, gyroscope (MEMS) | MPU6050 | Wearables, vibration monitoring |
+| Distance | Ultrasonic, LiDAR, IR | HC-SR04 | Robotics, parking |
+| Light | Photoresistor (LDR), photodiode | BH1750 | Smart lighting |
+| Gas / air quality | Metal oxide semiconductor | MQ-series, BME680 | Pollution, safety |
+| Pressure | Piezoresistive | BMP280 | Altitude, weather |
+| Soil moisture | Resistive or capacitive | Capacitive v1.2 | Precision agriculture |
+| Biomedical | PPG, ECG electrodes | MAX30102, AD8232 | Heart rate, SpO2, ECG |
+| Location | GNSS receiver | NEO-6M | Tracking, navigation |
+| Current / voltage | Hall effect, shunt-based | ACS712, INA219 | Energy monitoring |
+
+### 4.3 Analog vs. digital sensors
+
+- **Analog sensors** output a continuous voltage or current. A microcontroller's **ADC** (Analog-to-Digital Converter) samples it. For an *n*-bit ADC with reference voltage V_ref, the resolution is V_ref / 2^n. For example, a 12-bit ADC with 3.3 V reference resolves about 0.8 mV.
+- **Digital sensors** include on-chip conversion and communicate via interfaces such as I2C, SPI, UART, or 1-Wire.
+
+### 4.4 Signal conditioning
+
+Raw sensor signals are usually amplified, filtered (to remove noise), and calibrated before use. The **Nyquist criterion** states that sampling frequency must be at least twice the highest signal frequency component to avoid aliasing.
+
+### 4.5 Smart sensors
+
+A smart sensor combines the sensing element, signal conditioning, ADC, a small processor, and a communication interface in one package, often with self-calibration and diagnostics.
+
+---
+
+## 5. Actuators
+
+An **actuator** converts an electrical control signal into physical action. It is the output counterpart of the sensor.
+
+### 5.1 Types of actuators
+
+| Type | Examples | Use cases |
+|---|---|---|
+| **Electrical** | Relays, solid-state relays, triacs | Switching appliances and pumps |
+| **Electromechanical (motion)** | DC motors, stepper motors, servo motors | Robotics, valves, blinds |
+| **Linear** | Solenoids, linear actuators | Door locks, dispensers |
+| **Hydraulic** | Hydraulic cylinders | Heavy machinery |
+| **Pneumatic** | Air cylinders, pneumatic valves | Factory automation |
+| **Thermal** | Heating elements, Peltier modules | Temperature control |
+| **Acoustic / visual** | Buzzers, speakers, LEDs, displays | Alerts, feedback |
+
+### 5.2 Driving actuators from a microcontroller
+
+Microcontroller GPIO pins supply only a few milliamps, so actuators need interface hardware:
+
+- **Transistors / MOSFETs** to switch higher currents.
+- **Relay modules** (with opto-isolation) for mains-powered loads.
+- **Motor drivers (H-bridge ICs)** such as L298N for direction and speed control.
+- **PWM (Pulse Width Modulation)** to control motor speed or LED brightness by varying duty cycle.
+- **Flyback diodes** across inductive loads to protect against voltage spikes.
+
+### 5.3 Control concepts
+
+- **Open-loop control:** Action without feedback (e.g., a timer-driven sprinkler).
+- **Closed-loop control:** Sensor feedback adjusts the actuator (e.g., a thermostat or a PID-controlled motor).
+
+---
+
+## 6. Communication Networks and Protocols
+
+### 6.1 Layered view (TCP/IP-based)
+
+| Layer | Representative IoT technologies |
+|---|---|
+| Application | MQTT, CoAP, HTTP, AMQP, LwM2M, WebSocket |
+| Transport | TCP, UDP, DTLS, TLS |
+| Network | IPv4, IPv6, 6LoWPAN, RPL |
+| Link / PHY | IEEE 802.15.4, Wi-Fi (802.11), BLE, LoRa, NB-IoT, Ethernet |
+
+**6LoWPAN** compresses IPv6 headers so that IPv6 can run on low-power 802.15.4 radios, which is important given IPv6's large address space (2^128 addresses) for billions of devices.
+
+### 6.2 Network classes by range
+
+| Class | Range | Technologies |
+|---|---|---|
+| **PAN** (Personal Area Network) | up to ~10 m | Bluetooth, NFC, Zigbee |
+| **LAN** (Local Area Network) | ~100 m | Wi-Fi, Ethernet, Thread, Z-Wave |
+| **LPWAN** (Low-Power Wide Area Network) | km range | LoRaWAN, Sigfox, NB-IoT, LTE-M |
+| **WAN** (Wide Area Network) | national / global | 4G, 5G, satellite |
+
+### 6.3 Short-range and local technologies
+
+| Technology | Standard | Range | Data rate | Topology | Notes |
+|---|---|---|---|---|---|
+| **Bluetooth Low Energy** | Bluetooth 4.0+ | 10-100 m | ~1-2 Mbps | Star, mesh | Wearables, beacons |
+| **Zigbee** | IEEE 802.15.4 | 10-100 m | 250 kbps | Mesh | Home and industrial automation |
+| **Z-Wave** | Proprietary (sub-GHz) | 30-100 m | ~100 kbps | Mesh | Smart home |
+| **Thread / Matter** | 802.15.4 + IPv6 | 10-30 m | 250 kbps | Mesh | Interoperable smart home |
+| **Wi-Fi** | IEEE 802.11 | 50-100 m | Mbps-Gbps | Star | High bandwidth, high power |
+| **RFID / NFC** | ISO 14443, ISO 18000 | cm-m | Low | Point-to-point | Identification, payments |
+
+### 6.4 Long-range technologies
+
+| Technology | Spectrum | Range | Data rate | Power | Notes |
+|---|---|---|---|---|---|
+| **LoRa / LoRaWAN** | Unlicensed sub-GHz | 2-15 km | 0.3-50 kbps | Very low | Chirp spread spectrum, star-of-stars |
+| **Sigfox** | Unlicensed sub-GHz | 10-40 km | ~100 bps | Very low | Ultra-narrowband |
+| **NB-IoT** | Licensed cellular | Cell coverage | ~tens of kbps | Low | Deep indoor coverage |
+| **LTE-M** | Licensed cellular | Cell coverage | ~1 Mbps | Low-medium | Supports mobility, voice |
+| **5G (mMTC, URLLC)** | Licensed cellular | Cell coverage | High | Medium-high | Massive machine-type and ultra-reliable low-latency communication |
+
+### 6.5 Application-layer protocols
+
+**MQTT (Message Queuing Telemetry Transport)**
+
+- Publish/subscribe model over TCP, using a central **broker**.
+- Clients publish to **topics** (e.g., `home/livingroom/temperature`) and subscribe to topics of interest.
+- Supports three **Quality of Service (QoS)** levels: 0 (at most once), 1 (at least once), 2 (exactly once).
+- Features retained messages and a "last will" message for detecting disconnected clients.
+- Very small header (as little as 2 bytes), suitable for constrained devices.
+
+**CoAP (Constrained Application Protocol)**
+
+- RESTful request/response model (GET, POST, PUT, DELETE) over UDP.
+- Supports optional reliability through confirmable messages, and an *observe* option for subscriptions.
+- Secured with DTLS.
+
+**HTTP/HTTPS**
+
+- Universal and simple but verbose, so more suited to infrequent communication.
+
+**AMQP:** Reliable, feature-rich messaging for enterprise integration.
+
+**LwM2M:** Lightweight device management protocol (provisioning, firmware updates).
+
+### 6.6 Comparison: MQTT vs. CoAP vs. HTTP
+
+| Feature | MQTT | CoAP | HTTP |
+|---|---|---|---|
+| Model | Publish/subscribe | Request/response (plus observe) | Request/response |
+| Transport | TCP | UDP | TCP |
+| Overhead | Very low | Very low | High |
+| Reliability | QoS 0/1/2 | Confirmable messages | Via TCP |
+| Best for | Telemetry, many-to-many | Constrained devices, REST style | Web integration |
+
+### 6.7 Network topologies
+
+- **Star:** Devices connect to a central hub or gateway (Wi-Fi, BLE, LoRaWAN).
+- **Mesh:** Nodes relay each other's messages, extending range and resilience (Zigbee, Thread).
+- **Tree / Cluster-tree:** Hierarchical arrangement.
+- **Point-to-point:** Direct link between two devices.
+
+### 6.8 Selecting a technology
+
+Key trade-offs: **range, data rate, power consumption, cost, latency, and scalability.** No technology is best on all axes, so selection depends on the application.
+
+---
+
+## 7. Cloud Computing in IoT
+
+### 7.1 Why the cloud?
+
+IoT devices generate large volumes of data but have limited local resources. Cloud computing provides:
+
+- **Scalable storage and compute** on demand
+- **Big data analytics and machine learning**
+- **Centralized device management**
+- **Global accessibility** of data and services
+- **Pay-as-you-go economics**
+
+### 7.2 Cloud service models
+
+| Model | Description | IoT example |
+|---|---|---|
+| **IaaS** (Infrastructure as a Service) | Virtual machines, storage, networking | Hosting your own MQTT broker on a VM |
+| **PaaS** (Platform as a Service) | Managed platforms and tools | AWS IoT Core, Azure IoT Hub |
+| **SaaS** (Software as a Service) | Ready-made applications | Smart home dashboards, fleet tracking portals |
+
+### 7.3 Deployment models
+
+Public, private, hybrid, and community clouds, chosen based on security, cost, and regulatory needs.
+
+### 7.4 Typical IoT cloud pipeline
+
+```
+Devices -> Gateway -> Ingestion (MQTT broker / message queue)
+        -> Stream processing -> Storage (time-series DB, data lake)
+        -> Analytics / ML -> Visualization, alerts, APIs -> Applications
+                         \-> Commands back to devices
+```
+
+Core cloud functions in an IoT platform:
+
+1. **Device registry and identity** (authentication with certificates or tokens)
+2. **Message broker** (ingest and route telemetry)
+3. **Rules engine** (trigger actions on conditions)
+4. **Data storage** (time-series databases such as InfluxDB, object storage)
+5. **Analytics and ML** (anomaly detection, forecasting, predictive maintenance)
+6. **Device twin / shadow** (a cloud copy of device state that allows control even when the device is offline)
+7. **OTA update service**
+8. **APIs and dashboards**
+
+### 7.5 Examples of IoT platforms
+
+AWS IoT Core, Microsoft Azure IoT Hub, ThingsBoard, ThingSpeak, and open-source stacks such as Mosquitto + Node-RED + InfluxDB + Grafana.
+
+### 7.6 Limitations of cloud-only designs and the role of edge computing
+
+- **Latency:** Round trips to a distant data centre may be too slow for real-time control.
+- **Bandwidth and cost:** Streaming all raw data is expensive.
+- **Connectivity dependence:** Systems must keep working when the link fails.
+- **Privacy:** Some data should stay local.
+
+**Edge and fog computing** address these by performing filtering, inference, and control near the data source, and sending only summarized results to the cloud.
+
+---
+
+## 8. Applications
+
+### 8.1 Smart Homes
+
+**Goal:** Comfort, convenience, security, and energy efficiency.
+
+| Subsystem | Sensors | Actuators | Example behaviour |
+|---|---|---|---|
+| Climate control | Temperature, humidity, occupancy | HVAC, smart thermostat | Learns schedules and lowers heating when the home is empty |
+| Lighting | Light (LDR), PIR | Smart bulbs, dimmers | Turns on lights on entry, dims with daylight |
+| Security | Door/window contacts, cameras, PIR | Smart locks, sirens | Sends an alert and records video on intrusion |
+| Energy | Smart plugs, current sensors | Relays | Monitors consumption and switches off idle appliances |
+| Safety | Smoke, CO, water-leak sensors | Valves, alarms | Shuts the water valve on a leak |
+
+**Typical technologies:** Wi-Fi, Zigbee, Z-Wave, Thread/Matter, BLE; voice assistants as a user interface.
+
+**Example:** A PIR sensor detects motion in a hallway at night; the hub (e.g., Home Assistant) switches on a dim light for a set time and logs the event.
+
+### 8.2 Healthcare (Internet of Medical Things, IoMT)
+
+**Goal:** Continuous monitoring, early detection, remote care, and better resource use.
+
+- **Wearables:** Smartwatches and patches measuring heart rate (PPG), SpO2, ECG, temperature, and activity.
+- **Remote patient monitoring:** Blood pressure cuffs, glucose meters, and pulse oximeters transmit readings to clinicians.
+- **Smart medical devices:** Connected insulin pumps, smart inhalers, and pill dispensers with adherence tracking.
+- **Hospital asset tracking:** RFID/BLE tags on equipment and staff.
+- **Elderly care:** Fall detection using accelerometers.
+
+**Technologies:** BLE (device to phone), Wi-Fi, cellular, edge analytics.
+
+**Example:** A wearable ECG patch streams data over BLE to a smartphone, which forwards it to a cloud service where an algorithm flags arrhythmias and notifies a doctor.
+
+**Key concerns:** Data privacy and regulatory compliance (e.g., HIPAA, GDPR), device reliability, accuracy validation, and security.
+
+### 8.3 Agriculture (Smart Farming / Precision Agriculture)
+
+**Goal:** Higher yield, optimized use of water and fertilizer, and reduced labour and losses.
+
+- **Soil sensors:** Moisture, temperature, pH, and nutrient levels.
+- **Weather stations:** Rainfall, wind, humidity, solar radiation.
+- **Smart irrigation:** Pumps and valves operated by moisture thresholds and forecasts.
+- **Crop monitoring:** Drones and multispectral cameras for plant-health indices such as NDVI.
+- **Livestock monitoring:** Wearable tags for location, health, and behaviour.
+- **Greenhouse automation:** Control of fans, heaters, misting, and lighting.
+- **Cold chain and storage:** Temperature and humidity tracking for produce.
+
+**Technologies:** LoRaWAN (wide farms, low power), NB-IoT, solar-powered nodes, satellite links in remote areas.
+
+**Example:** Soil moisture nodes across a field report every 15 minutes over LoRaWAN. When moisture drops below a threshold and rain is not forecast, the cloud rule triggers a pump relay at the affected zone only.
+
+### 8.4 Industry (Industrial IoT, Industry 4.0)
+
+**Goal:** Productivity, quality, safety, and reduced downtime.
+
+- **Predictive maintenance:** Vibration, temperature, and current sensors on motors and pumps feed models that predict failures.
+- **Asset tracking and logistics:** RFID, GPS, and BLE for tools, pallets, and vehicles.
+- **Process monitoring and control:** Sensors integrated with PLCs and SCADA systems.
+- **Quality inspection:** Vision systems and sensors detect defects in real time.
+- **Worker safety:** Wearables for gas exposure, fatigue, and location.
+- **Energy management:** Sub-metering and load optimization.
+- **Digital twins:** Virtual models synchronized with physical equipment for simulation and optimization.
+
+**Technologies:** Industrial Ethernet, OPC UA, Modbus, MQTT (including Sparkplug), private 5G, time-sensitive networking.
+
+**Example:** A vibration sensor on a conveyor motor detects a rising spectral signature associated with bearing wear. The analytics system raises a maintenance ticket days before failure, avoiding unplanned downtime.
+
+### 8.5 Other application areas (brief)
+
+Smart cities (traffic, parking, street lighting, waste), intelligent transportation and connected vehicles, smart grids and metering, retail, environmental monitoring, and logistics.
+
+---
+
+## 9. Challenges and Open Issues
+
+| Challenge | Description |
+|---|---|
+| **Security** | Constrained devices with weak authentication, unencrypted links, and unpatched firmware; threats include botnets (e.g., Mirai), eavesdropping, and spoofing |
+| **Privacy** | Collection of sensitive personal, health, and location data |
+| **Interoperability** | Fragmented standards and vendor lock-in (Matter is one effort to address this) |
+| **Energy efficiency** | Battery life of years requires duty cycling, low-power radios, and energy harvesting |
+| **Scalability** | Managing and storing data from enormous numbers of devices |
+| **Reliability and latency** | Safety-critical systems need deterministic behaviour |
+| **Standardization and regulation** | Differing laws and certification requirements across regions |
+| **Data quality** | Sensor noise, drift, and missing data affect analytics |
+| **E-waste and sustainability** | Large numbers of short-lived devices |
+
+---
+
+## 10. Summary and Review Questions
+
+### Summary
+
+IoT integrates **sensing, actuation, communication, cloud/edge computing, and analytics** into systems that observe and influence the physical world. Its architecture is layered (device, network, processing, application) with security and management across all layers. Sensors and actuators form the physical interface; communication technologies are chosen by trade-offs among range, power, data rate, and cost; and cloud computing supplies scalable storage, analytics, and management, complemented by edge computing for low-latency and privacy-sensitive tasks. Applications in smart homes, healthcare, agriculture, and industry show the same underlying loop of sense, communicate, analyse, and act.
+
+### Review questions
+
+1. Define IoT and list its main characteristics.
+2. Compare the three-layer, four-layer, and five-layer architectures.
+3. Distinguish between edge, fog, and cloud computing. When is each preferred?
+4. Explain the role of an ADC. Calculate the resolution of a 10-bit ADC with a 5 V reference.
+5. Why is a relay module or MOSFET needed between a microcontroller and a mains-powered load?
+6. Compare MQTT and CoAP. Which would you choose for a battery-powered sensor, and why?
+7. Compare Zigbee, BLE, LoRaWAN, and NB-IoT in terms of range, data rate, and power consumption.
+8. Describe the functions of an IoT cloud platform, including the device shadow concept.
+9. Design an IoT-based smart irrigation system: list the sensors, actuators, communication technology, and cloud logic.
+10. Discuss two major security threats to IoT systems and suggest countermeasures.
+
+### Suggested further reading
+
+- ITU-T Recommendation Y.2060, *Overview of the Internet of Things*
+- IEEE 802.15.4 and LoRaWAN specifications
+- MQTT v3.1.1 / v5.0 specifications (OASIS)
+- RFC 7252 (CoAP) and RFC 4944 (6LoWPAN)
+- Textbook: *Internet of Things: Architectures, Protocols and Standards* (Simone Cirani et al.); *IoT Fundamentals* (Hanes et al.)
+
+# 
