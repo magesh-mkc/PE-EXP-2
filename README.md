@@ -101,7 +101,7 @@ User experience
 # Prompt
 ```Explain the Internet of Things (IoT).```
 
-# Gemini OUTPUT
+# Gemini Output
 # Internet of Things (IoT)
 
 The **Internet of Things (IoT)** is a network of physical objects—vehicles, appliances, industrial machinery, and wearables—embedded with sensors, software, and connectivity that allows them to collect and exchange data over the internet without constant human intervention.
@@ -161,7 +161,7 @@ Most IoT systems follow a four-stage pipeline from physical sensing to user acti
 * **Interoperability:** Devices from different manufacturers often use incompatible communication standards, making it difficult to integrate hardware into a single unified ecosystem.
 * **Power & Scalability:** Remote sensors may need to run for years on a single battery while networks must handle massive, continuous streams of telemetry data without bottlenecks.
 
-# ClaudeAI OUTPUT
+# ClaudeAI Output
 # The Internet of Things (IoT)
 
 The Internet of Things (IoT) is the idea of connecting everyday physical objects to the internet so they can collect data, share it, and sometimes act on it, often without a person being involved.
@@ -210,7 +210,7 @@ IoT turns ordinary objects into smart, connected ones that sense the world, comm
 # Prompt
 ```Act as an IoT expert and explain the Internet of Things (IoT) to an undergraduate engineering student. Describe its architecture, components, working principle, communication technologies, and real-world applications with suitable examples.```
 
-# Gemini OUTPUT
+# Gemini Output
 # Internet of Things (IoT): An Engineering Guide
 
 The **Internet of Things (IoT)** is a cyber-physical network of embedded devices—"things"—equipped with sensors, actuators, processors, and communication modules that collect, exchange, and act on data over the internet without requiring constant human intervention. From an engineering standpoint, IoT bridges the physical world (analog signals like temperature, vibration, or pressure) and the digital world (cloud analytics, automation, and software interfaces).
@@ -284,7 +284,7 @@ Choosing the right communication stack involves balancing **range**, **power con
 * **Smart Healthcare (Remote Patient Monitoring):** Wearable ECG patches and pulse oximeters transmit continuous vitals via **BLE** to a patient's smartphone, which relays encrypted data to hospital servers, alerting clinicians immediately to arrhythmias or oxygen drops.
 * **Smart Cities (Intelligent Traffic & Grids):** Inductive loop detectors, roadside cameras, and smart energy meters feed real-time load and congestion data to municipal control centers to dynamically adjust traffic signal timing and balance power distribution.
 
-# Claude OUTPUT
+# Claude Output
 # The Internet of Things: An Engineering Perspective
 
 ## 1. What IoT Is
@@ -424,7 +424,7 @@ IoT is the convergence of embedded systems, networking, cloud computing, and dat
 # Prompt
 ```I am an undergraduate engineering student studying the Internet of Things (IoT) as part of my coursework. Explain IoT in an academic context, covering its basic concepts, architecture, sensors, actuators, communication networks, cloud computing, and applications in smart homes, healthcare, agriculture, and industries.```
 
-# Gemini OUTPUT
+# Gemini Output
 # Internet of Things (IoT): Academic Coursework Notes
 
 ## 1. Basic Concepts of IoT
