@@ -4,7 +4,7 @@
 To evaluate and compare the effectiveness of prompting techniques (Basic Prompt,Role Prompt,Context Prompt,Constraint Prompt,Output Format Prompt) across different AI platforms (e.g., ChatGPT, Gemini, Claude, Copilot) in a specific task: text summarization.
 
 # SCENARIO:
-You are part of a content curation team for an educational platform that delivers quick summaries of research papers to undergraduate students. Your task is to summarize a 500-word technical article on "Internet of Things (IoT)" using multiple AI platforms and prompting strategies.
+You are part of a content curation team for an educational platform that delivers quick summaries of research papers to undergraduate students. Your task is to summarize a technical article on "Internet of Things (IoT)" using multiple AI platforms and prompting strategies.
 
 Your goal is to determine which combination of prompting technique + platform provides the best summary in terms of:
 
