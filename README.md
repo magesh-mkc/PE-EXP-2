@@ -657,3 +657,13 @@ Future of IoT: 2 sentences.
 - **Remember:** IoT = devices that sense, send, analyze, and act. It saves time and effort but needs strong security and reliable networks.
 
 **Caveat:** Speed was estimated and scoring is subjective, so differences of 1-2 points are small. The consistent pattern is that audience-aware and structured prompts (Context, Output Format, Constraint) beat the Role prompt, and Claude's outputs were slightly simpler and more student-friendly throughout.
+
+# CONCLUSION
+
+This experiment compared Gemini and Claude on summarizing an Internet of Things (IoT) article using five prompting techniques: Basic, Role, Context, Constraint, and Output Format. Each summary was scored from 1 to 5 on Accuracy, Coherence, Simplicity, Speed, and User Experience. Claude scored higher overall (112/125, or 89.6%) than Gemini (105/125, or 84.0%). Its summaries used simpler wording and often ended with a conclusion or a one-line recap. Gemini stayed accurate and well organized, but it sometimes added wording that the article does not contain.
+
+The prompting technique mattered as much as the platform. The Context, Constraint, and Output Format prompts each averaged 23.0 out of 25, followed by the Basic prompt at 22.0. Naming the audience and the time limit gave the most useful study material. Setting a word limit gave the shortest and fastest summaries. Fixing the layout gave the most structured ones. The Role prompt scored lowest, with an average of 17.5, because it pushed both models toward technical language and claims beyond the article.
+
+The best-performing combination was **Claude + Context Prompt (24/25)**, which tied with Claude + Output Format and won on User Experience. For summarizing IoT research articles for undergraduate students, Claude with a Context Prompt is recommended. Constraint rules can be added when a short version is needed, and Output Format rules when a consistent layout is needed.
+
+Thus, the evaluation of diverse prompting techniques across AI platforms for text summarization was successfully completed.
