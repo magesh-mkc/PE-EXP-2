@@ -96,7 +96,7 @@ User experience
 - It makes the response easier to read and understand.
 - Example: "Explain AI in five bullet points."
 
-# **Basic Prompt**:
+# **BASIC PROMPT**:
 
 # Prompt
 ```Explain the Internet of Things (IoT).```
@@ -205,7 +205,7 @@ IoT can save energy, cut costs, improve safety, and automate tedious tasks. It a
 
 IoT turns ordinary objects into smart, connected ones that sense the world, communicate, and respond, making homes, industries, and cities more efficient, with the tradeoff of new security and privacy concerns.
 
-# **Role Prompt**:
+# **ROLE PROMPT**:
 
 # Prompt
 ```Act as an IoT expert and explain the Internet of Things (IoT) to an undergraduate engineering student. Describe its architecture, components, working principle, communication technologies, and real-world applications with suitable examples.```
@@ -419,7 +419,7 @@ Build a **temperature and humidity monitor**: an ESP32 plus a DHT22 sensor publi
 
 IoT is the convergence of embedded systems, networking, cloud computing, and data analytics. Understanding it means understanding the full stack: how a sensor reading becomes an electrical signal, travels across a network using the right protocol, gets analyzed, and finally results in a physical action or a human decision.
 
-# **Context Prompt**:
+# **CONTEXT PROMPT**:
 
 # Prompt
 ```I am an undergraduate engineering student studying the Internet of Things (IoT) as part of my coursework. Explain IoT in an academic context, covering its basic concepts, architecture, sensors, actuators, communication networks, cloud computing, and applications in smart homes, healthcare, agriculture, and industries.```
