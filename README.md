@@ -579,7 +579,9 @@ Future of IoT: 2 sentences.
 
 **Future of IoT:** IoT will grow alongside AI, 5G, cloud computing, and edge computing, making systems faster, smarter, and more reliable. This could enable automated factories, intelligent transportation, smart cities, advanced healthcare monitoring, and energy-efficient buildings.
 
-# EVALUATION OF GEMINI VS. CLAUDE ON IOT ARTICLE SUMMARIES
+# EVALUATION OF GEMINI VS. CLAUDE ON THE IOT SUMMARIES
+
+**Scoring notes:** Each criterion is scored 1-5. Speed was not timed, so it was estimated from output length and reading effort. All scores are subjective judgments.
 
 ## 1. Evaluation Scores
 
@@ -591,56 +593,67 @@ Future of IoT: 2 sentences.
 | Claude + Role | 4 | 5 | 3 | 2 | 4 | 18 |
 | Gemini + Context | 5 | 5 | 4 | 4 | 4 | 22 |
 | Claude + Context | 5 | 5 | 5 | 4 | 5 | 24 |
+| Gemini + Constraint | 5 | 5 | 4 | 5 | 4 | 23 |
+| Claude + Constraint | 5 | 4 | 4 | 5 | 5 | 23 |
 | Gemini + Output Format | 5 | 5 | 4 | 4 | 4 | 22 |
 | Claude + Output Format | 5 | 5 | 5 | 5 | 4 | 24 |
+
+**Constraint check:** Both Constraint outputs are under 150 words (Gemini about 117, Claude about 135). Both include at least two applications, advantages, challenges and future technologies, and both use plain language.
 
 ## 2. Aggregate Results
 
 | | Gemini | Claude |
 |---|---|---|
-| Total (4 prompts, max 100) | 82 | 89 |
-| Average per prompt (/25) | 20.5 | 22.25 |
+| Total (5 prompts, max 125) | 105 | 112 |
+| Average per prompt (/25) | 21.0 | 22.4 |
+| Overall percentage | 84.0% | 89.6% |
 
 | Technique | Gemini | Claude | Average |
 |---|---|---|---|
 | Basic | 21 | 23 | 22.0 |
 | Role | 17 | 18 | 17.5 |
 | Context | 22 | 24 | 23.0 |
+| Constraint | 23 | 23 | 23.0 |
 | Output Format | 22 | 24 | 23.0 |
 
 ## 3. Strengths and Weaknesses
 
 ### Gemini
 
-- **Strengths:** It is accurate and consistently well organized. Its tables and lists are complete, and it keeps every application as its own item.
-- **Weaknesses:** It tends to add jargon and embellishments the article doesn't contain, such as "attack surface," "interoperability friction," and "autonomously." It also omits the article's conclusion in the Basic summary. The Role output is the least beginner-friendly.
+- **Strengths:** It is accurate and well organized, with complete lists and tables. In the Constraint prompt it gave the smoothest output, three flowing paragraphs with no repetition.
+- **Weaknesses:** It adds jargon the article doesn't contain, such as "attack surface," "interoperability friction," and "autonomously." The Basic summary leaves out the conclusion, and the Role output is the least beginner-friendly. Its Constraint summary skips how IoT works.
 
 ### Claude
 
-- **Strengths:** It uses plain, concise wording. It adds a conclusion or a "Remember in One Line" recap, which suits quick review. It follows format constraints tightly, with a compact table and a short two-sentence future section.
-- **Weaknesses:** The Role output is the longest and slowest to read. It adds inferences not in the article, such as "most measurable impact" and "most significant barriers," and in the Format output it groups applications into two bullets, which loses some detail.
+- **Strengths:** It uses plain, concise wording and adds a recap or conclusion that suits quick review. It follows formats closely, and its Constraint summary covers the most ground in a short space, including how IoT works.
+- **Weaknesses:** The Role output is the longest and slowest to read, and it adds inferences the article doesn't make, such as "most measurable impact." In the Constraint output, the second paragraph repeats the first, and it uses "edge computing" without explanation. In the Format output, grouping applications into two bullets loses detail.
 
 ### By Technique
 
-- **Role prompt (weakest for both platforms):** It pushes both models toward analytical language and unsupported claims. This hurts simplicity and accuracy, and it suits professionals rather than first-year students.
-- **Basic prompt:** It is reliable and faithful to the article, but it doesn't target the audience.
-- **Context prompt (strongest):** Stating the audience and the two-minute goal produced the simplest, most useful output.
-- **Output Format prompt (equally strong):** It produced the most concise, structured output. It is a bit rigid and gives less explanation.
+- **Role (weakest, 17.5):** It pushes both models toward analytical language and unsupported claims, which suits professionals rather than first-year students.
+- **Basic (22.0):** It is faithful to the article but doesn't target the audience.
+- **Constraint (23.0):** It gave the shortest, fastest-to-read summaries and was easy to check against the rules. It is less useful as study material because it drops detail like components and the step-by-step process.
+- **Output Format (23.0):** It gave the most structured and concise output, but it is rigid and explains little.
+- **Context (23.0, strongest for the target audience):** Naming the audience and the two-minute goal produced the simplest and most useful output.
 
 ## 4. Best-Performing Combination
 
-**Claude + Context Prompt (24/25, 96%)** ties with Claude + Output Format. The tie is broken on User Experience, since the Context version includes examples, a worked irrigation example, and a one-line takeaway. That matters most for students reviewing quickly.
+**Claude + Context Prompt** and **Claude + Output Format Prompt** tie at **24/25 (96%)**. Context ranks first because it includes a worked irrigation example and a one-line takeaway, which helps students reviewing quickly. The Constraint prompt ties Context and Output Format on technique average (23.0), but its individual combinations score 23, so it sits one point lower.
 
 ## 5. Recommendation for Summarizing IoT Articles for Undergraduates
 
-**Use Claude with a Context prompt**, stating the audience, their level, and the time limit. If you need a strictly uniform layout across many articles, add the Output Format constraints to it.
+**Use Claude with a Context prompt**, stating the audience, their level, and the time limit. Add Constraint rules (word limit, plain language) if you need a short version, or Output Format rules if you need a uniform layout across many articles.
 
-# CONCLUSION
+## 6. Final Summary (Claude + Context output, condensed)
 
-This experiment compared Gemini and Claude on summarizing an Internet of Things (IoT) article using four prompting techniques: Basic, Role, Context, and Output Format. Claude scored higher overall (89/100 against Gemini's 82/100), mainly because its summaries were simpler, more concise, and often ended with a conclusion or a one-line recap. Gemini stayed accurate and well organized, but it sometimes added wording that the article does not contain.
+**IoT in one view:** Physical devices connected to the internet use sensors, software, and communication technologies to collect, share, and act on data automatically.
 
-The prompting technique mattered more than the platform. The Context Prompt and the Output Format Prompt gave the best results on both platforms, each averaging 23.0 out of 25. Telling the AI who the audience is and what the time limit is, or fixing the exact layout, produced summaries that were clearer and easier for students to review. The Role Prompt scored lowest, with an average of 17.5, because it pushed both models toward technical language and claims beyond the article.
+- **How it works:** Collect (sensors) → Transmit (Wi-Fi, Bluetooth, Zigbee, cellular) → Process (cloud, edge, computers) → Act and monitor (automatic action or app alert).
+- **Components:** Sensors and devices, connectivity, data processing, user interface.
+- **Uses:** Smart homes, healthcare, agriculture, industrial automation, transportation.
+- **Pros:** Automation, real-time information, efficiency, lower energy use and costs, better decisions.
+- **Cons:** Security, privacy, connectivity, compatibility, cost.
+- **Future:** Growth alongside AI, 5G, cloud, and edge computing, leading to automated factories, smart cities, and advanced health monitoring.
+- **Remember:** IoT = devices that sense, send, analyze, and act. It saves time and effort but needs strong security and reliable networks.
 
-The best-performing combination was **Claude + Context Prompt (24/25)**, which tied with Claude + Output Format and won on User Experience. For summarizing IoT research articles for undergraduate students, Claude with a Context Prompt is recommended, with Output Format constraints added when a consistent layout is needed.
-
-Thus, the evaluation of diverse prompting techniques across AI platforms for text summarization was successfully completed.
+**Caveat:** Speed was estimated and scoring is subjective, so differences of 1-2 points are small. The consistent pattern is that audience-aware and structured prompts (Context, Output Format, Constraint) beat the Role prompt, and Claude's outputs were slightly simpler and more student-friendly throughout.
