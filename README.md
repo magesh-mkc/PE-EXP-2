@@ -471,7 +471,9 @@ IoT = devices that **sense, send, analyze, and act**, which saves time and effor
 ```
 [Article]
 
-Summarize the provided Internet of Things (IoT) article in under 150 words. Use simple, non-technical language, avoid repeating examples, and ensure you mention at least two applications, two advantages, two challenges, and two future technologies from the text.
+Summarize the provided Internet of Things (IoT) article in under 150 words. Use simple, non-technical language, avoid
+repeating examples, and ensure you mention at least two applications, two advantages, two challenges, and two future
+technologies from the text.
 ```
 
 ## Gemini Output
