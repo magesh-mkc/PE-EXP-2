@@ -548,3 +548,59 @@ Future of IoT: 2 sentences.
 | Data-driven decisions | High installation and maintenance cost |
 
 **Future of IoT:** IoT will grow alongside AI, 5G, cloud computing, and edge computing, making systems faster, smarter, and more reliable. This could enable automated factories, intelligent transportation, smart cities, advanced healthcare monitoring, and energy-efficient buildings.
+
+# EVALUATION OF GEMINI VS. CLAUDE ON IOT ARTICLE SUMMARIES
+
+## 1. Evaluation Scores
+
+| Combination | Accuracy | Coherence | Simplicity | Speed | User Experience | Total /25 |
+|---|---|---|---|---|---|---|
+| Gemini + Basic | 5 | 4 | 4 | 4 | 4 | 21 |
+| Claude + Basic | 5 | 5 | 4 | 4 | 5 | 23 |
+| Gemini + Role | 4 | 5 | 2 | 3 | 3 | 17 |
+| Claude + Role | 4 | 5 | 3 | 2 | 4 | 18 |
+| Gemini + Context | 5 | 5 | 4 | 4 | 4 | 22 |
+| Claude + Context | 5 | 5 | 5 | 4 | 5 | 24 |
+| Gemini + Output Format | 5 | 5 | 4 | 4 | 4 | 22 |
+| Claude + Output Format | 5 | 5 | 5 | 5 | 4 | 24 |
+
+## 2. Aggregate Results
+
+| | Gemini | Claude |
+|---|---|---|
+| Total (4 prompts, max 100) | 82 | 89 |
+| Average per prompt (/25) | 20.5 | 22.25 |
+
+| Technique | Gemini | Claude | Average |
+|---|---|---|---|
+| Basic | 21 | 23 | 22.0 |
+| Role | 17 | 18 | 17.5 |
+| Context | 22 | 24 | 23.0 |
+| Output Format | 22 | 24 | 23.0 |
+
+## 3. Strengths and Weaknesses
+
+### Gemini
+
+- **Strengths:** It is accurate and consistently well organized. Its tables and lists are complete, and it keeps every application as its own item.
+- **Weaknesses:** It tends to add jargon and embellishments the article doesn't contain, such as "attack surface," "interoperability friction," and "autonomously." It also omits the article's conclusion in the Basic summary. The Role output is the least beginner-friendly.
+
+### Claude
+
+- **Strengths:** It uses plain, concise wording. It adds a conclusion or a "Remember in One Line" recap, which suits quick review. It follows format constraints tightly, with a compact table and a short two-sentence future section.
+- **Weaknesses:** The Role output is the longest and slowest to read. It adds inferences not in the article, such as "most measurable impact" and "most significant barriers," and in the Format output it groups applications into two bullets, which loses some detail.
+
+### By Technique
+
+- **Role prompt (weakest for both platforms):** It pushes both models toward analytical language and unsupported claims. This hurts simplicity and accuracy, and it suits professionals rather than first-year students.
+- **Basic prompt:** It is reliable and faithful to the article, but it doesn't target the audience.
+- **Context prompt (strongest):** Stating the audience and the two-minute goal produced the simplest, most useful output.
+- **Output Format prompt (equally strong):** It produced the most concise, structured output. It is a bit rigid and gives less explanation.
+
+## 4. Best-Performing Combination
+
+**Claude + Context Prompt (24/25, 96%)** ties with Claude + Output Format. The tie is broken on User Experience, since the Context version includes examples, a worked irrigation example, and a one-line takeaway. That matters most for students reviewing quickly.
+
+## 5. Recommendation for Summarizing IoT Articles for Undergraduates
+
+**Use Claude with a Context prompt**, stating the audience, their level, and the time limit. If you need a strictly uniform layout across many articles, add the Output Format constraints to it.
