@@ -556,3 +556,5 @@ Because IoT devices have limited onboard memory, battery life, and processing po
 * **Examples:**
   * *Predictive Maintenance:* Vibration, acoustic, and thermal sensors mounted on rotating machinery (motors, turbines) detect early bearing wear or misalignment, scheduling maintenance before unplanned downtime occurs.
   * *Asset Tracking & Supply Chain:* RFID and cellular IoT trackers monitor the real-time location and temperature of cold-chain shipments.
+
+# Claude
