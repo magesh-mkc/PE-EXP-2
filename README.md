@@ -364,3 +364,105 @@ The article expects this to enable fully automated factories, intelligent transp
 **Bottom Line**
 
 IoT delivers value when sensing, connectivity, processing, and user control work together. Its operational gains in automation, efficiency, and cost reduction are clear, but security and cost remain the main obstacles. AI and 5G are the technologies most likely to extend its reach and reliability.
+
+# CONTEXT PROMPT:
+## Prompt
+```
+[Article]
+
+I am preparing a quick study guide for first-year computer science students who are learning about connected devices for the
+first time. Using the provided Internet of Things (IoT) article, summarize the concept, how IoT systems work, their main
+components, real-world uses, pros and cons, and future trends so students can review the entire topic in under two minutes.
+```
+
+## Gemini Output
+**What is IoT?**
+The Internet of Things (IoT) is a network of physical devices connected to the internet that use sensors, software, and communication tech to collect, share, and act on data automatically—with minimal human involvement.
+
+* **Examples:** Smartwatches (activity tracking), smart refrigerators (food monitoring), mobile-controlled lights, and industrial temperature/humidity sensors.
+
+**How IoT Systems Work**
+
+1. **Data Collection:** Sensors measure environmental data like temperature, humidity, pressure, or movement.
+2. **Data Transmission:** Devices send that data over Wi-Fi, Bluetooth, Zigbee, or cellular networks.
+3. **Data Processing:** Cloud platforms, edge devices, or computers analyze the data to find useful information.
+4. **Action and Monitoring:** The system triggers an automatic response (like switching on a water pump when soil is dry) or sends updates to a user's phone or computer.
+
+**Main Components**
+
+* **Sensors and Devices:** Capture raw data from the physical environment.
+* **Connectivity:** Transfers data between devices and networks.
+* **Data Processing:** Analyzes the collected information.
+* **User Interface:** Apps or computer dashboards that let humans monitor and control the system.
+
+**Real-World Uses**
+
+* **Smart Homes:** Automated lighting, fans, air conditioning, and security.
+* **Healthcare:** Continuous tracking of heart rate, temperature, and other vitals.
+* **Agriculture:** Monitoring soil moisture, weather conditions, and crop growth.
+* **Industrial Automation:** Tracking machinery, detecting faults, and boosting production efficiency.
+* **Transportation:** Vehicle tracking, traffic monitoring, and smart parking.
+
+**Pros and Cons**
+
+* **Advantages:** Automates daily tasks to save human effort, delivers real-time monitoring, boosts efficiency and productivity, cuts energy and operating costs, and improves decision-making through data analysis.
+* **Challenges:** **Security** (vulnerability to cyberattacks), **Privacy** (collection of sensitive personal data), **Connectivity** (dependence on reliable networks), **Compatibility** (devices from different brands struggling to work together), and **Cost** (high setup and maintenance expenses for large systems).
+
+**Future Trends**
+Pairing IoT with **Artificial Intelligence (AI), 5G, cloud computing, and edge computing** will make connected systems faster, smarter, and more reliable. This will pave the way for fully automated factories, intelligent transportation, smart cities, advanced healthcare monitoring, and energy-efficient buildings.
+
+## Claude Output
+# Quick Study Guide: Internet of Things (IoT)
+
+**Concept**
+
+IoT is a network of physical devices connected to the internet that use sensors, software, and communication technologies to collect and share data and perform tasks automatically, with little human involvement. Examples include smart watches, smart lights, and smart refrigerators.
+
+**How IoT Systems Work**
+
+1. **Collect:** Sensors gather data such as temperature, humidity, pressure, or movement.
+2. **Transmit:** The data travels over Wi-Fi, Bluetooth, Zigbee, or cellular networks.
+3. **Process:** Cloud platforms, edge devices, or computers analyze it.
+4. **Act and monitor:** The system takes an action or alerts the user through an app.
+
+*Example:* A smart irrigation system detects dry soil and switches on the water pump automatically.
+
+**Main Components**
+
+- **Sensors and devices:** collect data from the environment
+- **Connectivity:** moves data between devices and networks
+- **Data processing:** analyzes the information
+- **User interface:** lets people monitor and control devices from a phone or computer
+
+**Real-World Uses**
+
+- **Smart homes:** automatic lights, fans, air conditioners, and security
+- **Healthcare:** monitoring heart rate and temperature
+- **Agriculture:** tracking soil moisture, weather, and crop growth
+- **Industry:** detecting machine faults and boosting efficiency
+- **Transportation:** vehicle tracking, traffic monitoring, and smart parking
+
+**Pros**
+
+- Automates daily tasks
+- Gives real-time information
+- Improves efficiency and productivity
+- Reduces energy use and costs
+- Supports better decisions through data
+
+**Cons**
+
+- **Security:** devices can be hacked
+- **Privacy:** sensitive data may be collected
+- **Connectivity:** needs reliable networks
+- **Compatibility:** different brands may not work together
+- **Cost:** large systems are expensive to install and maintain
+
+**Future Trends**
+
+IoT will grow alongside **AI, 5G, cloud computing, and edge computing**, making systems faster, smarter, and more reliable. Expect fully automated factories, intelligent transport, smart cities, advanced health monitoring, and energy-efficient buildings.
+
+**Remember in One Line**
+
+IoT = devices that **sense, send, analyze, and act**, which saves time and effort but needs strong security and reliable networks.
+
