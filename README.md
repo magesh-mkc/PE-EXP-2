@@ -604,3 +604,13 @@ Future of IoT: 2 sentences.
 ## 5. Recommendation for Summarizing IoT Articles for Undergraduates
 
 **Use Claude with a Context prompt**, stating the audience, their level, and the time limit. If you need a strictly uniform layout across many articles, add the Output Format constraints to it.
+
+# CONCLUSION
+
+This experiment compared Gemini and Claude on summarizing an Internet of Things (IoT) article using four prompting techniques: Basic, Role, Context, and Output Format. Claude scored higher overall (89/100 against Gemini's 82/100), mainly because its summaries were simpler, more concise, and often ended with a conclusion or a one-line recap. Gemini stayed accurate and well organized, but it sometimes added wording that the article does not contain.
+
+The prompting technique mattered more than the platform. The Context Prompt and the Output Format Prompt gave the best results on both platforms, each averaging 23.0 out of 25. Telling the AI who the audience is and what the time limit is, or fixing the exact layout, produced summaries that were clearer and easier for students to review. The Role Prompt scored lowest, with an average of 17.5, because it pushed both models toward technical language and claims beyond the article.
+
+The best-performing combination was **Claude + Context Prompt (24/25)**, which tied with Claude + Output Format and won on User Experience. For summarizing IoT research articles for undergraduate students, Claude with a Context Prompt is recommended, with Output Format constraints added when a consistent layout is needed.
+
+Thus, the evaluation of diverse prompting techniques across AI platforms for text summarization was successfully completed.
