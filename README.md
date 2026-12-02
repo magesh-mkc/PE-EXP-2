@@ -31,7 +31,7 @@ User experience
   - Constraint Prompt
   - Output Format Prompt
 - Prepare suitable prompts for each prompting technique to summarize the selected IoT article.
-- Submit the same 500-word IoT article to each AI platform using the prepared prompts.
+- Submit the same IoT article to each AI platform using the prepared prompts.
 - Generate summaries using each AI platform and prompting technique combination.
 - Collect and store all generated summaries for further evaluation.
 - Record the time taken by each AI platform to generate the summary.
