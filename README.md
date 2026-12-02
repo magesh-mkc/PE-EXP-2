@@ -161,7 +161,7 @@ Most IoT systems follow a four-stage pipeline from physical sensing to user acti
 * **Interoperability:** Devices from different manufacturers often use incompatible communication standards, making it difficult to integrate hardware into a single unified ecosystem.
 * **Power & Scalability:** Remote sensors may need to run for years on a single battery while networks must handle massive, continuous streams of telemetry data without bottlenecks.
 
-# ClaudeAI Output
+# Claude Output
 # The Internet of Things (IoT)
 
 The Internet of Things (IoT) is the idea of connecting everyday physical objects to the internet so they can collect data, share it, and sometimes act on it, often without a person being involved.
